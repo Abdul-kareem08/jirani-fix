@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JiraniFix | Trusted Handyman</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+                  url("nav-bg.jpg") center/cover no-repeat;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+
+    .navbar h1 {
+      font-size: 20px;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .hamburger {
+      width: 32px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      height: 4px;
+      background: white;
+      border-radius: 4px;
+    }
+
+    /* ================= SIDE MENU ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      display: none;
+      z-index: 998;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      height: 100vh;
+      background: #2c3e50;
+      padding: 80px 20px;
+      display: flex;
+      flex-direction: column;
+      transition: right .3s ease;
+      z-index: 999;
+    }
+
+    .mobile-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    /* ================= HERO ================= */
+    header {
+      margin-top: 60px;
+      height: 420px;
+      background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+                  url("background.png") center/cover no-repeat;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    header h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    header button {
+      padding: 14px 26px;
+      font-size: 17px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ================= SERVICES ================= */
+    .services {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .services p {
+      max-width: 900px;
+      margin: 10px auto;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 45%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+      transition: transform .3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      color: #27ae60;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      color: #555;
+      font-size: 15px;
+    }
+
+    .book-btn {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ================= ABOUT ================= */
+    .about {
+      background: #ecf0f1;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .about h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 900px;
+      margin: auto;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* ================= LOCATION ================= */
+    .location {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .location iframe {
+      width: 100%;
+      max-width: 900px;
+      height: 320px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer p, footer h4 {
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    .whatsapp {
+      display: inline-block;
+      background: #25D366;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    /* ================= MOBILE ================= */
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+      }
+
+      header {
+        height: 320px;
+      }
+
+      header h2 {
+        font-size: 28px;
+      }
+
+      header p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h1>JiraniFix</h1>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="home.html">Home</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#location">Location</a>
+  <a href="fundi.html">Worker registration</a>
+    <a href=".html">Administration</a>
+     <a href=".html">Booking</a>
+</div>
+
+<!-- HERO -->
+<header>
+  <h2>JiraniFix</h2>
+  <p>Your Nearby Trusted Handyman</p>
+  <button id="bookBtn">Book a Handyman</button>
+</header>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <h2>Our Services</h2>
+  <p>
+    JiraniFix provides reliable home and office maintenance services by connecting
+    customers with trusted local handymen.
+  </p>
+
+  <div class="cards">
+    <div class="card" data-service="Electricity">
+      <img src="ele02.png">
+      <div class="card-content">
+        <h3>Electricity</h3>
+        <p>Electrical repairs and installations.</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-service="Plumbing">
+      <img src="plu01.png">
+      <div class="card-content">
+        <h3>Plumbing</h3>
+        <p>Reliable plumbing services.</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-service="Furniture">
+      <img src="furniture01.png">
+      <div class="card-content">
+        <h3>Furniture</h3>
+        <p>Furniture fixing and installation.</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-service="Tailor">
+      <img src="tailor02.png">
+      <div class="card-content">
+        <h3>Tailor</h3>
+        <p>Tailoring and clothing repair.</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <h2>Our Story & Goals</h2>
+  <p>
+    JiraniFix was created to connect skilled local workers with customers quickly,
+    safely and affordably. Our goal is to empower workers and provide quality
+    services across Tanzania.
+  </p>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <h2>Our Location</h2>
+  <iframe 
+    src="https://maps.google.com/maps?q=Zanzibar%2C%20Tanzania&z=12&output=embed">
+  </iframe>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>📞 +255 78 068 9977</p>
+  <a class="whatsapp" href="https://wa.me/255780689977">Chat on WhatsApp</a>
+  <p>&copy; 2025 JiraniFix</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const menu = document.getElementById("mobileMenu");
+  const overlay = document.getElementById("overlay");
+
+  hamburger.onclick = () => {
+    menu.style.right = "0";
+    overlay.style.display = "block";
+  };
+
+  overlay.onclick = () => {
+    menu.style.right = "-320px";
+    overlay.style.display = "none";
+  };
+
+  document.getElementById("bookBtn").onclick = () => {
+    window.open("https://wa.me/255780689977");
+  };
+
+  document.querySelectorAll(".book-btn").forEach(btn => {
+    btn.onclick = () => {
+      const service = btn.closest(".card").dataset.service;
+      window.location.href = `booking.html?service=${service}`;
+    };
+  });
+
+  
+  document.querySelectorAll(".book-btn").forEach(button => {
+    button.addEventListener("click", function (e) {
+      e.stopPropagation(); // kuzuia card click
+
+      const service = this.closest(".card").dataset.service;
+
+      // fungua page nyingine (booking.html)
+      window.location.href = `booking.html?service=${service}`;
+    });
+  });
+
+
+</script>
+
+</body>
+</html>

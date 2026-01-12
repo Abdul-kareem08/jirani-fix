@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Worker Registration | JiraniFix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("nav-bg.jpg") center / cover no-repeat;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      z-index: 1000;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .hamburger {
+      width: 34px;
+      height: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 4px;
+      background: white;
+      border-radius: 4px;
+    }
+
+    /* ================= SIDE MENU ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      z-index: 998;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 320px;
+      height: 100vh;
+      background: #2c3e50;
+      padding: 90px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s ease;
+      z-index: 999;
+    }
+
+    .mobile-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      margin: 16px 0;
+    }
+
+    /* ================= FORM ================= */
+    .page-wrapper {
+      padding-top: 100px;
+      padding-bottom: 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    input[type="file"] {
+      padding: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #219150;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .whatsapp {
+      display: inline-block;
+      background: #25D366;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 600px) {
+      .navbar h1 {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1>JiraniFix – Trusted Local Repair Services</h1>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- OVERLAY & MENU -->
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="Home.html">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="ation.html">Worker registration</a>
+    <a href="#admin">Administration</a>
+     <a href=".html">booking</a>
+  </div>
+
+  <!-- FORM -->
+  <div class="page-wrapper">
+    <div class="form-container">
+      <h2>Worker Registration</h2>
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" name="business_name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Service Category</label>
+          <select name="service_type" required>
+            <option value="">Select Service</option>
+            <option>Electrician</option>
+            <option>Plumber</option>
+            <option>Furniture Technician</option>
+            <option>Tailor</option>
+            <option>General Repair</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Location (Area)</label>
+          <input type="text" name="location" placeholder="e.g. Kinondoni, Ilala" required>
+        </div>
+        <div class="form-group">
+          <label>National Identity(NIDA)</label>
+          <input type="text" name="nida" placeholder="e.g. 12345678901234567890" required>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Certificates</label>
+          <input type="file" name="certificates" accept=".pdf,.jpg,.png" required>
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>📞 +255 78 068 9977</p>
+    <a class="whatsapp" href="https://wa.me/255780689977" target="_blank">
+      Chat on WhatsApp
+    </a>
+    <p>&copy; 2025 JiraniFix</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("mobileMenu");
+    const overlay = document.getElementById("overlay");
+
+    hamburger.onclick = () => {
+      menu.style.right = "0";
+      overlay.style.display = "block";
+    };
+
+    overlay.onclick = () => {
+      menu.style.right = "-320px";
+      overlay.style.display = "none";
+    };
+  </script>
+
+</body>
+</html>
